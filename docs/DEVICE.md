@@ -16,6 +16,20 @@ Anything not marked [V] still needs a hardware test.
 | Why DAW mode | Ableton Live 12.4.25b1 runs the built-in `Launch_Control_XL_3` remote script on DAW Out/In (Live Log.txt). Live has `MIDI Out` with Track=off, Remote=off |
 | Software | Novation Components 1.72.1, Ableton Live 12 Beta, pluginval 1.0.4. No Bitwig, Reaper, Logic, Gig Performer, Carla |
 
+## Observed control messages [V] (DAW Mixer mode, Live's XL 3 script active, 2026-11-14)
+
+| Control | Message | Behaviour |
+|---|---|---|
+| Encoders, rows 1 / 2 / 3 | ch16 CC 77–84 / 85–92 / 93–100 | **relative, offset-64**: 65/66/68 clockwise and 63/62/60 anticlockwise (built-in acceleration ±1/±2/±4). Live switches the rows to relative |
+| Faders 1–8 | ch16 CC 5–12 | absolute 7-bit (7…102 seen in partial moves) |
+| Touch events | ch15, same CC numbers as the control (5–12, 77–100) | 127 on touch, 0 on release (enabled by Live) |
+| Track ▶ / ◀, Page ▲ / ▼, Play, Record | ch1 CC 102 / 103 / 106 / 107 / 116 / 118 | momentary 127 / 0 |
+| Shift | ch7 CC63 | momentary 127 / 0 |
+| Mode + button N | ch7 CC30 = mode (1, 2, 6–9, 18–29, as [PRG]) **plus undocumented ch7 CC31** = 1, 2, 6–9, 13–24 | sent on every mode change |
+| Live reconnect | Live sends `…02 00` / identity / `…02 7F` | Live re-asserts DAW mode when it re-initialises the surface |
+
+Not yet observed: the two 8-button rows, Solo/Arm, Mute/Select, and **anything in a Custom mode** (no message ever arrived on `MIDI Out`).
+
 ## Controls [UG]
 
 - 24 endless encoders, one RGB LED each (no LED ring), not touch-sensitive [3P].
