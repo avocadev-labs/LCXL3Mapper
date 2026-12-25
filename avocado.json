@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/avocadev-labs/AvocadoSync/main/docs/avocado.schema.json",
+  "id": "lcxl3-mapper",
+  "name": "LCXL3Mapper",
+  "type": "research",
+  "summary": "Proof of concept: map Novation Launch Control XL 3 controls to VST3 parameters by ParamID.",
+  "repository": "avocadev-labs/LCXL3Mapper",
+  "platforms": [
+    "macOS"
+  ],
+  "tags": [
+    "MIDI",
+    "HARDWARE COMPANION"
+  ],
+  "components": []
+}
